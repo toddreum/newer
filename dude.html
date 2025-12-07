@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUDE - Uplifting Christian Media for Gamers | Faith Meets Fun</title>
+    <meta name="description" content="DUDE is an uplifting Christian media company reaching gamers with faith, fun, and family-friendly entertainment.">
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #0f3460 100%);
+            color: white;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* HEADER */
+        header {
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-size: 2.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        nav { display: flex; gap: 25px; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #4ecdc4; }
+        
+        /* HERO */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 60px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.2em;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+        
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-content p {
+            font-size: 1.2em;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 25px;
+        }
+        
+        .hero-badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.1);
+            padding: 6px 16px;
+            border-radius: 18px;
+            font-size: 0.85em;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .badge img { width: 20px; height: 20px; }
+        
+        .cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1.05em;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white;
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,107,107,0.5); }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #4ecdc4;
+            color: #4ecdc4;
+        }
+        .btn-secondary:hover { background: rgba(78,205,196,0.1); transform: translateY(-3px); }
+        
+        /* GAME SHOWCASE */
+        .game-showcase {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(78,205,196,0.1));
+            border-radius: 25px;
+            padding: 25px;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        
+        .game-badge {
+            position: absolute;
+            top: -12px;
+            right: 25px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 18px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        .game-logo {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 15px;
+            display: block;
+        }
+        
+        .game-title {
+            text-align: center;
+            font-size: 1.8em;
+            color: #ffd700;
+            margin-bottom: 8px;
+        }
+        
+        .game-tagline {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 18px;
+        }
+        
+        /* GAME FEATURES WITH SPRITES */
+        .game-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        
+        .game-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.9);
+            background: rgba(0,0,0,0.2);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+        
+        .game-feature img { width: 28px; height: 28px; object-fit: contain; }
+        
+        /* CHARACTER SHOWCASE */
+        .char-showcase {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+            padding: 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+        
+        .char-preview {
+            text-align: center;
+        }
+        
+        .char-preview img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            filter: drop-shadow(1px 1px 0 white) drop-shadow(-1px -1px 0 white);
+        }
+        
+        .char-preview span {
+            display: block;
+            font-size: 0.7em;
+            color: rgba(255,255,255,0.7);
+            margin-top: 3px;
+        }
+        
+        .play-now-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, #4ecdc4, #45b7aa);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.15em;
+            transition: all 0.3s;
+        }
+        .play-now-btn:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(78,205,196,0.4); }
+        
+        /* MISSION */
+        .mission {
+            padding: 60px 40px;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .mission-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .mission h2 {
+            font-size: 2.2em;
+            margin-bottom: 18px;
+            color: #ffd700;
+        }
+        
+        .mission-quote {
+            font-size: 1.3em;
+            font-style: italic;
+            color: #4ecdc4;
+            margin-bottom: 25px;
+            padding: 18px;
+            border-left: 4px solid #4ecdc4;
+            text-align: left;
+            background: rgba(78,205,196,0.1);
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .mission p {
+            font-size: 1.1em;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+        
+        /* VALUES */
+        .values {
+            padding: 50px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .values h2 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 35px;
+            color: #ffd700;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        
+        .value-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .value-card:hover { transform: translateY(-4px); border-color: #4ecdc4; }
+        
+        .value-icon { width: 60px; height: 60px; margin: 0 auto 12px; }
+        .value-icon img { max-width: 100%; max-height: 100%; }
+        .value-title { font-size: 1.3em; color: #ffd700; margin-bottom: 8px; }
+        .value-desc { color: rgba(255,255,255,0.8); }
+        
+        /* CONTACT */
+        .contact {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, rgba(78,205,196,0.1), rgba(255,107,107,0.1));
+        }
+        
+        .contact-content {
+            max-width: 550px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            color: #ffd700;
+        }
+        
+        .contact-subtitle {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 25px;
+        }
+        
+        .contact-form {
+            background: rgba(0,0,0,0.3);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4ecdc4;
+        }
+        
+        .form-group textarea { min-height: 110px; resize: vertical; }
+        .form-group select option { background: #1a1a2e; color: white; }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4ecdc4, #45b7aa);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.15em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(78,205,196,0.4); }
+        
+        .form-success {
+            display: none;
+            padding: 18px;
+            background: rgba(78,205,196,0.2);
+            border: 2px solid #4ecdc4;
+            border-radius: 12px;
+        }
+        .form-success.show { display: block; }
+        .form-success h3 { color: #4ecdc4; margin-bottom: 8px; }
+        
+        /* FOOTER */
+        footer {
+            padding: 35px;
+            background: rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a { color: #4ecdc4; text-decoration: none; }
+        .footer-links a:hover { text-decoration: underline; }
+        
+        .footer-scripture {
+            color: #ffd700;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+        
+        .footer-copy { color: rgba(255,255,255,0.5); }
+        
+        /* MOBILE */
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 35px 20px; }
+            .hero-content h1 { font-size: 2.3em; }
+            header { padding: 12px 18px; flex-direction: column; gap: 12px; }
+            nav { gap: 12px; }
+            .game-features { grid-template-columns: 1fr; }
+            .char-showcase { grid-template-columns: repeat(4, 1fr); }
+            .mission, .contact, .values { padding: 35px 20px; }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/portraits.css?v=42.0">
+</head>
+<body>
+    <header>
+        <div class="logo">DUDE</div>
+        <nav>
+            <a href="#mission">Mission</a>
+            <a href="#games">Games</a>
+            <a href="#values">Values</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Faith Meets <span>Fun</span></h1>
+            <p>We're an uplifting Christian media company with a core focus on reaching gamers with the Word. Entertainment that inspires, uplifts, and points to what matters most.</p>
+            
+            <div class="hero-badges">
+                <span class="badge"><img src="sprites/birds/dove.png" alt=""> Faith-Based</span>
+                <span class="badge"><img src="sprites/animals/chicken_strip.png" alt=""> Family-Friendly</span>
+                <span class="badge"><img src="sprites/hunters/buck_idle.png" alt=""> Gamer-Focused</span>
+                <span class="badge"><img src="sprites/trump/trump_walk.png" alt=""> Uplifting</span>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="#games" class="btn btn-primary">Play Our Games</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+        
+        <!-- Game Showcase -->
+        <div class="game-showcase" id="games">
+            <div class="game-badge">NEW v42!</div>
+            <img src="https://birdturds.com/logo.png" alt="BIRDTURDS" class="game-logo">
+            <h3 class="game-title">BIRDTURDS</h3>
+            <p class="game-tagline">Hunt Birds - Dodge Turds - Grow in Faith!</p>
+            
+            <div class="game-features">
+                <div class="game-feature"><img src="sprites/birds/duck.png" alt="">41 Bird Species</div>
+                <div class="game-feature"><img src="sprites/hunters/daisy_idle.png" alt="">8 Unique Hunters</div>
+                <div class="game-feature"><img src="sprites/vehicles/tractor_good_strip.png" alt="">13 Epic Levels</div>
+                <div class="game-feature"><img src="sprites/bots/bot1_strip.png" alt="">Bot Competition</div>
+                <div class="game-feature"><img src="sprites/enemies/sniper_strip.png" alt="">Sniper Redemption</div>
+                <div class="game-feature"><img src="sprites/trump/trump_walk.png" alt="">Protect Trump!</div>
+            </div>
+            
+            <!-- Character Preview -->
+            <div class="char-showcase">
+                <div class="char-preview"><img src="sprites/hunters/buck_idle.png" alt="Buck"><span>Buck</span></div>
+                <div class="char-preview"><img src="sprites/hunters/daisy_idle.png" alt="Daisy"><span>Daisy</span></div>
+                <div class="char-preview"><img src="sprites/hunters/clyde_idle.png" alt="Clyde"><span>Clyde</span></div>
+                <div class="char-preview"><img src="sprites/hunters/bubba_idle.png" alt="Bubba"><span>Bubba</span></div>
+                <div class="char-preview"><img src="sprites/hunters/gunner_idle.png" alt="Gunner"><span>Gunner</span></div>
+                <div class="char-preview"><img src="sprites/hunters/jolene_idle.png" alt="Jolene"><span>Jolene</span></div>
+                <div class="char-preview"><img src="sprites/hunters/sierra_idle.png" alt="Sierra"><span>Sierra</span></div>
+                <div class="char-preview"><img src="sprites/hunters/tammy_idle.png" alt="Tammy"><span>Tammy</span></div>
+            </div>
+            
+            <a href="play.html" class="play-now-btn">PLAY NOW - FREE!</a>
+        </div>
+    </section>
+    
+    <!-- Mission -->
+    <section class="mission" id="mission">
+        <div class="mission-content">
+            <h2>Our Mission</h2>
+            
+            <div class="mission-quote">
+                "Go therefore and make disciples of all nations..." — Matthew 28:19
+            </div>
+            
+            <p>
+                At <strong>DUDE</strong>, we believe that entertainment can be more than just fun — it can be transformative. 
+                We're on a mission to reach the gaming community with uplifting, faith-based content that speaks their language.
+            </p>
+            
+            <p>
+                Too often, gamers are overlooked by the church. We see them. We ARE them. And we're creating media that 
+                meets them where they are — in the games, the streams, the communities they love — while pointing them 
+                toward something greater: the love of Jesus Christ.
+            </p>
+            
+            <p>
+                Our games aren't preachy. They're <strong>fun first</strong>, with faith woven throughout naturally. 
+                Scripture verses, uplifting messages, wellness reminders — all integrated into gameplay that's genuinely 
+                entertaining for the whole family.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Values -->
+    <section class="values" id="values">
+        <h2>Our Core Values</h2>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon"><img src="sprites/birds/dove.png" alt="Faith"></div>
+                <div class="value-title">Faith First</div>
+                <div class="value-desc">Every project is built on Biblical truth and the love of Christ.</div>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon"><img src="sprites/animals/chicken_strip.png" alt="Family"></div>
+                <div class="value-title">Family-Friendly</div>
+                <div class="value-desc">Content the whole family can enjoy together.</div>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon"><img src="sprites/hunters/buck_idle.png" alt="Gamer"></div>
+                <div class="value-title">Gamer Focused</div>
+                <div class="value-desc">Made by gamers, for gamers. We speak the language.</div>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon"><img src="sprites/trump/trump_walk.png" alt="Uplifting"></div>
+                <div class="value-title">Uplifting</div>
+                <div class="value-desc">In a world of negativity, we choose to encourage and inspire.</div>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon"><img src="sprites/enemies/sniper_strip.png" alt="Redemption"></div>
+                <div class="value-title">Grace & Redemption</div>
+                <div class="value-desc">Everyone deserves a second chance. Our games reflect God's grace.</div>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon"><img src="sprites/animals/cow_strip.png" alt="Wellness"></div>
+                <div class="value-title">Wellness Matters</div>
+                <div class="value-desc">We care about players' physical, mental, and spiritual health.</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2>Get In Touch</h2>
+            <p class="contact-subtitle">Questions, ideas, or partnerships? We'd love to hear from you!</p>
+            
+            <div class="contact-form" id="contactForm">
+                <form action="https://formsubmit.co/support@dude.com" method="POST" id="emailForm">
+                    <input type="hidden" name="_subject" value="New Contact from DUDE.com">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://dude.com#thankyou">
+                    
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a topic...</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Game Feedback">Game Feedback (BIRDTURDS)</option>
+                            <option value="Partnership">Partnership Opportunity</option>
+                            <option value="Bug Report">Bug Report</option>
+                            <option value="Prayer Request">Prayer Request</option>
+                            <option value="Media Inquiry">Media Inquiry</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" required placeholder="Tell us what's on your mind..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                
+                <div class="form-success" id="formSuccess">
+                    <h3>Message Sent!</h3>
+                    <p>Thank you for reaching out! We'll get back to you soon. God bless!</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 18px; color: rgba(255,255,255,0.6);">
+                Or email us directly: <a href="mailto:support@dude.com" style="color: #4ecdc4;">support@dude.com</a>
+            </p>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Play BIRDTURDS</a>
+            <a href="about.html">About Us</a>
+            <a href="mailto:support@dude.com">Contact</a>
+            <a href="#mission">Our Mission</a>
+        </div>
+        
+        <p class="footer-scripture">"A joyful heart is good medicine!" — Proverbs 17:22</p>
+        <p class="footer-copy">© 2025 DUDE - Uplifting Christian Media. Made with love and faith.</p>
+    </footer>
+    
+    <script>
+        if (window.location.hash === '#thankyou') {
+            document.getElementById('emailForm').style.display = 'none';
+            document.getElementById('formSuccess').classList.add('show');
+            history.replaceState(null, null, ' ');
+        }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+    <script src="js/portrait-fix.js?v=42.0"></script>
+</body>
+</html>

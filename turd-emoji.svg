@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="turdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5f5dc;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#e8e8d0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d4d4c4;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="highlightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fffef0;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#fffef0;stop-opacity:0" />
+    </linearGradient>
+  </defs>
+  <!-- Main turd shape - 3 stacked blobs -->
+  <ellipse cx="32" cy="52" rx="18" ry="10" fill="url(#turdGrad)" stroke="#b8b8a8" stroke-width="1.5"/>
+  <ellipse cx="32" cy="40" rx="14" ry="8" fill="url(#turdGrad)" stroke="#b8b8a8" stroke-width="1.5"/>
+  <ellipse cx="32" cy="30" rx="10" ry="6" fill="url(#turdGrad)" stroke="#b8b8a8" stroke-width="1.5"/>
+  <!-- Top swirl -->
+  <path d="M32 24 Q38 20 35 16 Q32 12 28 16 Q24 20 30 24" fill="url(#turdGrad)" stroke="#b8b8a8" stroke-width="1.5"/>
+  <!-- Highlights for 3D effect -->
+  <ellipse cx="28" cy="50" rx="6" ry="3" fill="url(#highlightGrad)"/>
+  <ellipse cx="28" cy="38" rx="4" ry="2" fill="url(#highlightGrad)"/>
+  <ellipse cx="29" cy="28" rx="3" ry="1.5" fill="url(#highlightGrad)"/>
+  <!-- Yellow tint splatters -->
+  <circle cx="38" cy="48" r="2" fill="#f0e68c" opacity="0.4"/>
+  <circle cx="26" cy="44" r="1.5" fill="#f0e68c" opacity="0.3"/>
+  <circle cx="35" cy="34" r="1" fill="#f0e68c" opacity="0.35"/>
+</svg>
